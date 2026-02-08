@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Magic Valentine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      z-index: 1;
+      max-width: 600px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* IMAGE BOX */
+    .image-box {
+      width: 180px;
+      height: 180px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: zoomImg 12s ease-in-out infinite alternate;
+      display: block;
+    }
+
+    @keyframes zoomImg {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    /* LETTER CARD */
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 22px;
+      border-radius: 18px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      color: white;
+      max-width: 380px;
+      flex-grow: 1;
+    }
+
+    #typed {
+      white-space: pre-line;
+      font-size: 1.05em;
+      line-height: 1.4em;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 8px 0;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: #ff1f4a;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .image-box {
+        width: 140px;
+        height: 140px;
+      }
+
+      .card {
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- IMAGE BOX -->
+    <div class="image-box">
+      <img id="slideshow" src="" alt="memory" />
+    </div>
+
+    <!-- LETTER CARD -->
+    <div class="card" id="content">
+      <h1>Hello sem sem 💖</h1>
+      <p>So… I’ve been meaning to ask you something for the 10th time 🥺</p>
+      <button onclick="askGirlfriend()">Continue 💕</button>
+    </div>
+
+  </div>
+
+  <script>
+    /* IMAGE PRELOAD & SLIDESHOW */
+    const images = ["jokoil54.JPG","jokoil54.JPG","jokoil54.JPG"];
+    let index = 0;
+    const slideshow = document.getElementById("slideshow");
+
+    // Preload
+    images.forEach(src => { const img = new Image(); img.src = src; });
+    slideshow.src = images[0];
+
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      slideshow.src = images[index];
+    }, 6000);
+
+    /* MAIN FLOW */
+    function askGirlfriend() {
+      document.getElementById("content").innerHTML = `
+        <h1>Will you be my girlfriend? 💕</h1>
+        <button onclick="askValentine()">Yes 💖</button>
+        <button onclick="sayNo()">No 🙈</button>
+      `;
+    }
+
+    function showEndFlourish() {
+  // Add flower at the end
+  const flower = document.createElement("div");
+  flower.style.fontSize = "80px";
+  flower.style.textAlign = "center";
+  flower.style.marginTop = "20px";
+  flower.textContent = "🌹";
+  document.getElementById("content").appendChild(flower);
+
+  // Side messages
+  const sideMessages = [
+    "I think of you every day ❤️",
+    "I’m so lucky to have you 🌸",
+    "My heart rose when I saw you 🌹",
+    "You’re my favorite part of life 💌",
+    "Forever and always, us 🤞🏽💖"
+  ];
+
+  const container = document.getElementById("content");
+
+  // Make 5 side notes appear randomly
+  sideMessages.forEach(msg => {
+    const note = document.createElement("div");
+    note.textContent = msg;
+    note.style.position = "absolute";
+    note.style.color = "white";
+    note.style.fontSize = "14px";
+    note.style.opacity = 0;
+    note.style.left = `${Math.random() * 70 + 15}%`;
+    note.style.top = `${Math.random() * 70 + 15}%`;
+    note.style.pointerEvents = "none";
+    container.appendChild(note);
+
+    // Animate fade in and out
+    let opacity = 0;
+    const fadeIn = setInterval(() => {
+      opacity += 0.05;
+      note.style.opacity = opacity;
+      if (opacity >= 1) {
+        clearInterval(fadeIn);
+        setTimeout(() => {
+          const fadeOut = setInterval(() => {
+            opacity -= 0.03;
+            note.style.opacity = opacity;
+            if (opacity <= 0) {
+              clearInterval(fadeOut);
+              container.removeChild(note);
+            }
+          }, 50);
+        }, 2000); // visible for 2 seconds
+      }
+    }, 50);
+  });
+}
+
+    function askValentine() {
+      document.getElementById("content").innerHTML = `
+        <h1>Okay then… 😍</h1>
+        <p>JOSEPHINE, Will you be my Valentine? baby steps hmm 🙊🙊👀👀💘</p>
+        <button onclick="loveMessage()">YES 💞</button>
+      `;
+    }
+function loveMessage() {
+  const content = document.getElementById("content");
+  content.innerHTML = `<h1>WORDS FROM MY HEART ❤️</h1><p id="typed"></p>`;
+
+  const message = `You know… being with you feels like nothing else matters. 
+Every laugh we share, every silly moment, every hug… it just reminds me how lucky I am to have you. 
+I promise I’ll never leave your side not now, not ever. 
+We’ve only just begun, and I know we can be better than ever. 
+Every day with you is a new adventure, a new chance to love each other even more. 
+No matter what comes, I’m here, I’m yours, and I always will be. 
+Us is forever, and this is just the beginning of our story together. 💞`;
+
+  let i = 0;
+  const typed = document.getElementById("typed");
+
+  function typeLetter() {
+    if (i < message.length) {
+      typed.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typeLetter, 50); // Adjust speed if you want it faster/slower
+    }
+  }
+
+  typeLetter();
+  
+}
+
+    function sayNo() {
+      document.getElementById("content").innerHTML = `
+        <h1>Hold on ❤️</h1>
+        <p>Please go back and click <strong>YES</strong>.</p>
+        <button onclick="askGirlfriend()">Go back 💖</button>
+      `;
+    }
+  </script>
+
+</body>
+</html>
